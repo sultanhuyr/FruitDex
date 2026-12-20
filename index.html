@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b13" />
+  <meta name="description" content="FruitDex — community-powered Blox Fruits value tracking." />
+  <title>FruitDex — Blox Fruits Values</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="FruitDex home"><span class="brand-mark">F</span><span>FRUIT<span class="brand-accent">DEX</span><small>COMMUNITY VALUE INDEX</small></span></a>
+    <nav class="desktop-nav"><a class="active" href="#catalogue">Values</a><a href="#how-it-works">How it works</a></nav>
+    <div class="account-area"><span id="user-label" class="user-label"></span><button id="auth-open" class="button button-outline">Log in</button><button id="logout-button" class="button button-outline hidden">Log out</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><div class="eyebrow"><span class="pulse-dot"></span> THE COMMUNITY VALUE DATABASE</div>
+        <h1>KNOW THE<br><span class="gradient-text">REAL VALUE.</span></h1>
+        <p class="hero-subtitle">Explore item values, compare demand and vote on where the market is heading.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#catalogue">Explore values <span>↘</span></a><button class="button button-ghost" id="hero-register">Create account <span>＋</span></button></div>
+        <div class="hero-note"><span class="tiny-shield">◆</span> One account. One vote per item. Community-powered trends.</div>
+      </div>
+      <div class="hero-visual" aria-label="FruitDex abstract neon emblem"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core"><span>F</span></div><div class="floating-tag tag-top">VALUE INDEX <b>01</b></div><div class="floating-tag tag-bottom"><i></i> MARKET SIGNALS</div></div>
+    </section>
+
+    <section class="stats-strip wrap">
+      <div><span class="stat-number" id="item-count">—</span><span class="stat-label">TRACKED ITEMS</span></div>
+      <div><span class="stat-number">05</span><span class="stat-label">ITEM CATEGORIES</span></div>
+      <div><span class="stat-number">1×</span><span class="stat-label">VOTE PER ACCOUNT / ITEM</span></div>
+      <div class="live-status"><span class="pulse-dot"></span><span id="connection-status">DEMO PREVIEW</span></div>
+    </section>
+
+    <section class="catalogue-section wrap" id="catalogue">
+      <div class="section-heading"><div><div class="eyebrow">THE DATABASE</div><h2>Item <span class="gradient-text">values</span></h2><p class="section-subtitle">Browse the catalogue and share your market prediction.</p></div><div class="catalogue-count" id="result-count">LOADING ITEMS</div></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search fruits, gamepasses, skins..." autocomplete="off" /></label><div class="filter-row" id="category-filters"><button class="filter active" data-category="All">All items</button><button class="filter" data-category="Fruits">Fruits</button><button class="filter" data-category="Gamepasses">Gamepasses</button><button class="filter" data-category="Skins">Skins</button><button class="filter" data-category="Mutations">Mutations</button><button class="filter" data-category="Limited Items">Limited</button></div></div>
+      <div id="setup-banner" class="setup-banner"><b>Preview mode:</b> These are sample entries and illustrative values. Connect Supabase to enable real accounts and voting.</div>
+      <div id="item-grid" class="item-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state hidden"><span>⌕</span><b>No items found</b><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="how-section wrap" id="how-it-works"><div class="eyebrow">BUILT FOR TRADERS</div><h2>Values are data.<br><span class="gradient-text">Trends are community.</span></h2><div class="how-grid"><article><span class="step-number">01</span><h3>Find an item</h3><p>Search the catalogue by item name or category.</p></article><article><span class="step-number">02</span><h3>Check its value</h3><p>Review the listed value and demand indicator.</p></article><article><span class="step-number">03</span><h3>Cast your vote</h3><p>Sign in and predict whether its value will rise or fall.</p></article></div></section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark">F</span><span>FRUIT<span class="brand-accent">DEX</span><small>COMMUNITY VALUE INDEX</small></span></a><p>Unofficial fan-made project. Not affiliated with Roblox or the Blox Fruits developers.</p><span>© 2026 FRUITDEX</span></footer>
+
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="modal-backdrop" data-close="true"></div><div class="modal-panel"><button class="modal-close" id="auth-close" aria-label="Close">×</button><div class="modal-logo">F</div><div class="eyebrow">JOIN THE INDEX</div><h2 id="auth-title">Welcome back.</h2><p id="auth-description">Log in to vote on item trends.</p><div class="auth-tabs"><button class="auth-tab active" data-mode="login">Log in</button><button class="auth-tab" data-mode="signup">Create account</button></div><form id="auth-form"><label>Email address<input id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email"></label><label>Password<input id="auth-password" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="current-password"></label><button class="button button-primary auth-submit" type="submit" id="auth-submit">Log in <span>→</span></button><p id="auth-message" class="auth-message" aria-live="polite"></p></form><p class="auth-footnote">Voting requires an account. Your email is not shown publicly.</p></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
