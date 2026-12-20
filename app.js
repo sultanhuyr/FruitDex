@@ -1,7 +1,7 @@
 /* FruitDex MVP. Add your Supabase project URL and anon key below after setup. */
 const SUPABASE_URL = 'https://jkrbzfeggwbvzehtjbua.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__BHzc79cW92LOdQ2viOTEw_Mz0QKe3Y';
-const isConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes('YOUR_');
+const isConfigured = false;
 const demoItems = [
   {id:'demo-dragon',name:'Dragon',category:'Fruits',value:'180M',demand:'High',icon:'🐉',description:'Illustrative sample value',increase_count:64,decrease_count:36},
   {id:'demo-kitsune',name:'Kitsune',category:'Fruits',value:'115M',demand:'High',icon:'🦊',description:'Illustrative sample value',increase_count:58,decrease_count:42},
